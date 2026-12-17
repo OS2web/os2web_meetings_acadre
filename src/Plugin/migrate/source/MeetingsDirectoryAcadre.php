@@ -5,6 +5,7 @@ namespace Drupal\os2web_meetings_acadre\Plugin\migrate\source;
 use Drupal\Component\FileSystem\RegexDirectoryIterator;
 use Drupal\migrate\Event\MigrateImportEvent;
 use Drupal\migrate\Plugin\MigrationInterface;
+use Drupal\migrate_plus\DataParserPluginManager;
 use Drupal\node\Entity\Node;
 use Drupal\os2web_meetings\Entity\Meeting;
 use Drupal\os2web_meetings\Form\SettingsForm;
@@ -25,11 +26,11 @@ class MeetingsDirectoryAcadre extends MeetingsDirectory {
   /**
    * {@inheritdoc}
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, MigrationInterface $migration) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, MigrationInterface $migration, DataParserPluginManager $parserPluginManager) {
     $urls = $this->collectAgendaUrls($configuration);
     $configuration['urls'] = $urls;
 
-    parent::__construct($configuration, $plugin_id, $plugin_definition, $migration);
+    parent::__construct($configuration, $plugin_id, $plugin_definition, $migration, $parserPluginManager);
   }
 
   /**
